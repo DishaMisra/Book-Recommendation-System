@@ -1,6 +1,19 @@
 # Book Recommendation System
 
-An end-to-end Book Recommendation System built using Python, Pandas, Scikit-learn, and Streamlit. The project uses K-Nearest Neighbors (KNN)-based collaborative filtering to recommend similar books based on user ratings.
+An end-to-end Book Recommendation System built using Python, Pandas, NumPy, Scikit-learn, and Streamlit. The project uses **K-Nearest Neighbors (KNN)-based collaborative filtering** to identify similar books based on user rating patterns and recommend the top 5 books.
+
+## Workflow
+
+The project follows a modular, pipeline-based architecture:
+
+1. **Configuration:** Manages project settings through `config/config.yaml`.
+2. **Entity:** Defines configuration and artifact entities.
+3. **Data Ingestion:** Loads the book and ratings datasets.
+4. **Data Validation:** Validates the ingested data.
+5. **Data Transformation:** Cleans and transforms the data for recommendation.
+6. **Model Training:** Trains a KNN model using collaborative filtering.
+7. **Recommendation:** Identifies similar books based on user rating patterns.
+8. **Streamlit Application:** Provides an interactive interface for book recommendations.
 
 ## Technologies Used
 
@@ -11,69 +24,86 @@ An end-to-end Book Recommendation System built using Python, Pandas, Scikit-lear
 - SciPy
 - Streamlit
 - PyYAML
+- Pickle
 - Docker
-
-## Project Workflow
-
-The project follows a modular pipeline-based architecture:
-
-1. **Configuration:** Manages project settings using `config.yaml`.
-2. **Entity:** Defines configuration and artifact entities.
-3. **Data Ingestion:** Loads the book and ratings datasets.
-4. **Data Preprocessing:** Cleans and transforms the data for recommendation.
-5. **Model Building:** Uses K-Nearest Neighbors (KNN) for collaborative filtering.
-6. **Recommendation Pipeline:** Generates book recommendations based on user ratings.
-7. **Streamlit Application:** Provides an interactive interface for users.
 
 ## Features
 
-- Book recommendations using KNN.
-- Collaborative filtering based on user ratings.
-- Data preprocessing and cleaning.
+- KNN-based book recommendations.
+- Collaborative filtering using user rating patterns.
+- Data preprocessing and validation.
+- Model training and serialization.
 - Interactive Streamlit web application.
+- Top 5 similar book recommendations.
 - Modular and reusable project structure.
 
 ## Project Structure
 
 ```text
-Book Recommendation/
+Book-Recommendation-System/
+│
+├── artifacts/
 │
 ├── books_recommender/
 │   ├── components/
+│   │   ├── stage_00_data_ingestion.py
+│   │   ├── stage_01_data_validation.py
+│   │   ├── stage_02_data_transformation.py
+│   │   └── stage_03_model_trainer.py
+│   │
 │   ├── config/
+│   ├── constant/
 │   ├── entity/
+│   ├── exception/
+│   ├── logger/
 │   ├── pipeline/
 │   └── utils/
 │
 ├── config/
-├── artifacts/
+│   └── config.yaml
+│
+├── logs/
 ├── notebook/
 ├── templates/
+│   └── book_names.pkl
+│
 ├── app.py
 ├── main.py
-├── config.yaml
+├── template.py
 ├── requirements.txt
 ├── setup.py
 ├── Dockerfile
+├── .dockerignore
+├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
 ## How to Run the Project Locally
 
-### Step 1: Clone the Repository
+The project was developed using **Visual Studio Code (VS Code)** with a Python virtual environment.
+
+### Step 01 - Clone the Repository
+
+Open the VS Code terminal and run:
 
 ```bash
 git clone <your-repository-url>
+```
+
+Navigate to the project directory:
+
+```bash
 cd Book-Recommendation-System
 ```
 
-### Step 2: Create a Virtual Environment
+### Step 02 - Create a Virtual Environment
 
 ```powershell
 python -m venv .venv
 ```
 
-### Step 3: Activate the Virtual Environment
+### Step 03 - Activate the Virtual Environment
 
 For Windows PowerShell:
 
@@ -81,19 +111,21 @@ For Windows PowerShell:
 .venv\Scripts\Activate.ps1
 ```
 
-### Step 4: Install Dependencies
+### Step 04 - Install the Requirements
 
 ```powershell
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### Step 5: Run the Application
+### Step 05 - Run the Application
+
+Start the Streamlit application:
 
 ```powershell
 streamlit run app.py
 ```
 
-If Streamlit is not recognized in Windows PowerShell, use:
+Alternatively, use:
 
 ```powershell
 python -m streamlit run app.py
@@ -101,17 +133,29 @@ python -m streamlit run app.py
 
 Open the application in your browser:
 
-http://localhost:8501
+`http://localhost:8501`
 
-## Docker Deployment (Optional)
+## Model Training
 
-Build the Docker image:
+To train the recommendation model, run the training pipeline through:
+
+```powershell
+python main.py
+```
+
+Alternatively, use the **Train Recommender System** button in the Streamlit application if the training pipeline is configured.
+
+## Docker Deployment
+
+Docker deployment can be configured using the provided Dockerfile.
+
+### Build the Docker Image
 
 ```bash
 docker build -t book-recommender .
 ```
 
-Run the Docker container:
+### Run the Docker Container
 
 ```bash
 docker run -d -p 8501:8501 book-recommender
@@ -119,21 +163,23 @@ docker run -d -p 8501:8501 book-recommender
 
 Access the application at:
 
-http://localhost:8501
+`http://localhost:8501`
+
+*Note: Docker deployment requires a configured Dockerfile and all required application dependencies and model artifacts.*
 
 ## Future Improvements
 
-- Improve recommendation accuracy.
 - Explore content-based filtering.
+- Improve recommendation accuracy.
 - Enhance the user interface.
-- Deploy the application on a cloud platform.
+- Deploy the application on AWS or other cloud platforms.
 
 ## Application Preview
 
-The application provides an interactive interface where users can select a book and receive five recommendations based on collaborative filtering.
+The Streamlit application allows users to select a book and discover five similar recommendations through collaborative filtering.
 
 ![Book Recommendation System](screenshots/ss.png)
 
 ## Author
 
-Disha Misra
+**Disha Misra**
