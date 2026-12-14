@@ -1,11 +1,14 @@
+
 import os
-from pathlib import Path 
-import logging 
+from pathlib import Path
+import logging
 
-logging.basicConfig(level=logging.INFO, format='[%(asctime)s]: %(message)s:')
+logging.basicConfig(
+    level=logging.INFO,
+    format='[%(asctime)s]: %(message)s:'
+)
 
-
-project_name = "books_recommender" 
+project_name = "books_recommender"
 
 list_of_files = [
     f"{project_name}/__init__.py",
@@ -32,21 +35,24 @@ list_of_files = [
     "app.py",
     "Dockerfile",
     "setup.py",
-
 ]
 
-
 for filepath in list_of_files:
-    filepath = Path(filepath)
-    filedir, filename = os.path.split(filepath)
 
-    if filedir != "":
-        os.makedirs(filedir, exist_ok=True)
+    filepath = Path(filepath)
+
+    filedir = filepath.parent
+    filename = filepath.name
+
+    # Create directory if it does not exist
+    if filedir != Path("."):
+        filedir.mkdir(parents=True, exist_ok=True)
         logging.info(f"Creating directory: {filedir} for file: {filename}")
 
-    if (not os.path.exists(filepath)) or (os.path.getsize(filepath) == 0):
-        with open(filepath, "w") as f:
-            pass
+    # Create file if it does not exist or is empty
+    if not filepath.exists() or filepath.stat().st_size == 0:
+        filepath.touch()
         logging.info(f"Creating empty file: {filepath}")
+
     else:
         logging.info(f"File already exists: {filepath}, skipping creation.")

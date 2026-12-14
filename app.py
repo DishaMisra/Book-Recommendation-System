@@ -8,6 +8,87 @@ from books_recommender.config.configuration import AppConfiguration
 from books_recommender.pipeline.training_pipeline import TrainingPipeline
 from books_recommender.exception.exception_handler import AppException
 
+# ---------------- PAGE CONFIGURATION ----------------
+
+st.set_page_config(
+    page_title="InkScribe Library",
+    page_icon="📚",
+    layout="wide"
+)
+
+# ---------------- CUSTOM BACKGROUND ----------------
+
+st.markdown("""
+<style>
+
+/* Starry black background with blue particles */
+
+.stApp {
+    background-color: #03090e;
+
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #526b7c, transparent),
+        radial-gradient(1px 1px at 80px 70px, #71899a, transparent),
+        radial-gradient(2px 2px at 150px 120px, #344e61, transparent),
+        radial-gradient(1px 1px at 220px 40px, #8299a9, transparent),
+        radial-gradient(2px 2px at 280px 180px, #40596d, transparent),
+        radial-gradient(1px 1px at 350px 90px, #617d91, transparent),
+        radial-gradient(2px 2px at 420px 210px, #354e61, transparent);
+
+    background-size: 500px 250px;
+    background-repeat: repeat;
+    background-attachment: fixed;
+}
+
+/* Main content */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1400px;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #ffffff !important;
+}
+
+/* Normal text */
+p, label {
+    color: #eeeeee !important;
+}
+
+/* Dropdown */
+.stSelectbox div[data-baseweb="select"] {
+    background-color: #202a34;
+    border-radius: 8px;
+}
+
+/* Buttons */
+.stButton button {
+    background-color: #263b50;
+    color: white;
+    border: 1px solid #526b7c;
+    border-radius: 8px;
+}
+
+.stButton button:hover {
+    background-color: #38536d;
+    color: white;
+}
+
+/* Book images */
+.stImage img {
+    border-radius: 8px;
+}
+
+/* Header */
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 
 
 class Recommendation:
